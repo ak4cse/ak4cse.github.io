@@ -496,12 +496,98 @@
     requestAnimationFrame(update);
   }
 
+  /* ---------------------------------------------------------------- *
+   *  fig. 07 — interactive problem-solving notes switcher
+   * ---------------------------------------------------------------- */
+  var sketches = [
+    {
+      caption: "fig. 07 — approach notes: sliding window",
+      code:
+        " 01 // problem snippet (simplified)\n" +
+        " 02 //\n" +
+        " 03 // given array a[] of n ints,\n" +
+        " 04 // find largest subarray with\n" +
+        " 05 // sum <= k.        n up to 2e5.\n" +
+        " 06 //\n" +
+        " 07 // naive : check every window     O(n²)   ✗\n" +
+        " 08 // idea  : two pointers, sliding\n" +
+        " 09 //         window keeps sum <= k  O(n)    ✓\n" +
+        " 10 //\n" +
+        " 11 // [still proving the invariant\n" +
+        " 12 //  before writing the loop...]",
+      n1: "← sum only < k when window shrinks",
+      n2: "not sorted — the invariant is \"window stays valid\""
+    },
+    {
+      caption: "fig. 07 — approach notes: binary search on answer",
+      code:
+        " 01 // problem snippet (simplified)\n" +
+        " 02 //\n" +
+        " 03 // split array into k parts,\n" +
+        " 04 // minimize the max subarray sum.\n" +
+        " 05 //\n" +
+        " 06 // brute : try every split        O(2^n)  ✗\n" +
+        " 07 // idea  : binary search cap X;\n" +
+        " 08 //         check(X) greedy pass   O(n log S) ✓\n" +
+        " 09 //\n" +
+        " 10 // [monotonicity: if X works,\n" +
+        " 11 //  any X' > X also works...]",
+      n1: "← lo = max(a[i]), hi = sum(a)",
+      n2: "predicate check(mid) is true/false monotonic"
+    },
+    {
+      caption: "fig. 07 — approach notes: shortest path (BFS)",
+      code:
+        " 01 // problem snippet (simplified)\n" +
+        " 02 //\n" +
+        " 03 // unweighted grid with walls,\n" +
+        " 04 // min steps from S to T.\n" +
+        " 05 //\n" +
+        " 06 // naive : DFS all paths          O(4^nm) ✗\n" +
+        " 07 // idea  : queue-based BFS explores\n" +
+        " 08 //         ring-by-ring by dist   O(n·m)  ✓\n" +
+        " 09 //\n" +
+        " 10 // [mark visited ON PUSH, not pop,\n" +
+        " 11 //  to avoid duplicate queue entries]",
+      n1: "← first visit to T is guaranteed shortest",
+      n2: "push-time visited[] prevents TLE/MLE on grids"
+    }
+  ];
+
+  function renderSketchTabs() {
+    var tabs = $$(".sketch__tab");
+    var caption = $("#sketch-caption");
+    var code = $("#sketch-code");
+    var n1 = $("#sketch-n1");
+    var n2 = $("#sketch-n2");
+    if (!tabs.length || !code) return;
+
+    function select(idx) {
+      var s = sketches[idx];
+      if (!s) return;
+      tabs.forEach(function (t, i) {
+        t.setAttribute("aria-selected", i === idx ? "true" : "false");
+      });
+      if (caption) caption.textContent = s.caption;
+      code.textContent = s.code;
+      if (n1) n1.textContent = s.n1;
+      if (n2) n2.textContent = s.n2;
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        select(i);
+      });
+    });
+  }
+
   /* ---------------------------------------------------------------- */
   heroName();
   crosshair();
   progress();
   renderBuilds();
   renderHoles();
+  renderSketchTabs();
   reveals();
   deeper();
 })();

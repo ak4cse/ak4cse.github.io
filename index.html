@@ -8,14 +8,23 @@
   <meta name="author" content="Ankush (ak4cse)">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#171712">
+  <link rel="canonical" href="https://ak4cse.me/">
   <meta property="og:title" content="ak4cse — Ankush, Computer Science &amp; Systems">
   <meta property="og:description" content="B.Tech CSE student at Chandigarh University. Building SyncWave, PocketPilot, and digging into C/C++, operating systems, and systems programming.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ak4cse.me/">
+  <meta property="og:image" content="https://ak4cse.me/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ak4cse — Ankush, Computer Science &amp; Systems">
+  <meta name="twitter:description" content="B.Tech CSE student at Chandigarh University. Building SyncWave, PocketPilot, and digging into C/C++, operating systems, and systems programming.">
+  <meta name="twitter:image" content="https://ak4cse.me/og-image.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23171712'/%3E%3Cpath d='M32 4v56M4 32h56' stroke='%23FF4A00' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FF4A00'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -229,8 +238,13 @@
           </div>
 
           <figure class="sketch rv">
-            <figcaption class="mono">fig. 07 — approach notes for one hard problem</figcaption>
-            <pre class="sketch__code mono" aria-hidden="true"> 01 // problem snippet (simplified)
+            <figcaption class="mono" id="sketch-caption">fig. 07 — approach notes: sliding window</figcaption>
+            <div class="sketch__tabs" role="tablist" aria-label="Problem-solving notes">
+              <button type="button" class="sketch__tab mono" role="tab" aria-selected="true" data-sketch="0">SLIDING WINDOW</button>
+              <button type="button" class="sketch__tab mono" role="tab" aria-selected="false" data-sketch="1">BINARY SEARCH</button>
+              <button type="button" class="sketch__tab mono" role="tab" aria-selected="false" data-sketch="2">GRAPH BFS</button>
+            </div>
+            <pre class="sketch__code mono" id="sketch-code"> 01 // problem snippet (simplified)
  02 //
  03 // given array a[] of n ints,
  04 // find largest subarray with
@@ -242,8 +256,8 @@
  10 //
  11 // [still proving the invariant
  12 //  before writing the loop...]</pre>
-            <span class="sketch__note n1 mono" aria-hidden="true">← sum only &lt; k when window shrinks</span>
-            <span class="sketch__note n2 mono" aria-hidden="true">not sorted — the invariant is &ldquo;window stays valid&rdquo;</span>
+            <span class="sketch__note n1 mono" id="sketch-n1" aria-hidden="true">← sum only &lt; k when window shrinks</span>
+            <span class="sketch__note n2 mono" id="sketch-n2" aria-hidden="true">not sorted — the invariant is &ldquo;window stays valid&rdquo;</span>
           </figure>
         </div>
       </div>
@@ -331,6 +345,6 @@
 
   </main>
 
-  <script defer src="js/main.js?v=3"></script>
+  <script defer src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -1076,6 +1076,36 @@ html.js .rv.in{
   color:var(--muted);
   background:var(--paper);
 }
+.sketch__tabs{
+  display:flex;
+  flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);
+  background:var(--paper);
+}
+.sketch__tab{
+  flex:1 1 auto;
+  border:none;
+  border-right:1.5px solid var(--ink);
+  background:transparent;
+  color:var(--muted);
+  font-size:.66rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  padding:.55rem .75rem;
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+}
+.sketch__tab:last-child{
+  border-right:none;
+}
+.sketch__tab:hover{
+  color:var(--ink);
+  background:var(--paper-2);
+}
+.sketch__tab[aria-selected="true"]{
+  background:var(--accent);
+  color:var(--paper);
+}
 .sketch__code{
   padding:1.1rem 1.05rem 2.1rem;
   font-size:clamp(.64rem,1.45vw,.8rem);
