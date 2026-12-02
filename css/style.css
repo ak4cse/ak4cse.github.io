@@ -536,7 +536,7 @@ html.js .rv.in{
   background:var(--paper-2);
   padding:1.4rem 1.6rem;
   box-shadow:var(--shadow);
-  max-width:26rem;
+  max-width:28rem;
 }
 .side-label{
   font-size:.72rem;
@@ -566,9 +566,11 @@ html.js .rv.in{
 .tag{
   font-family:var(--fd);
   font-weight:700;
-  font-size:clamp(1rem,2.2vw,1.25rem);
-  letter-spacing:.04em;
+  font-size:clamp(.9rem,1.6vw,1.08rem);
+  letter-spacing:.03em;
   text-transform:uppercase;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 .tag::before{
   content:"■ ";
@@ -580,6 +582,7 @@ html.js .rv.in{
   font-size:.72rem;
   color:var(--muted);
   text-align:right;
+  line-height:1.4;
 }
 .who__stance{
   margin-top:clamp(3rem,7vw,5rem);
@@ -1411,7 +1414,9 @@ html:not(.js) .deeper__go{
   .hero__status{
     max-width:30rem;
   }
-  .who__grid,
+  .who__grid{
+    grid-template-columns:minmax(0,1fr) minmax(20rem,25rem);
+  }
   .state__grid{
     grid-template-columns:minmax(0,1fr) minmax(17rem,20rem);
   }
