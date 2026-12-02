@@ -24,8 +24,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script>
+    (function(){
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        if (localStorage.getItem('ak4cse-theme') === 'dark') {
+          d.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -41,8 +51,10 @@
         <a href="#trajectory">roadmap</a>
         <a href="#how-i-think">think</a>
         <a href="#who">about</a>
+        <a href="https://drive.google.com/file/d/12sTRaLeY-qvZzM3XnOgrH6EOoIV6Oyro/preview" target="_blank" rel="noopener">resume <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/ak4cse" target="_blank" rel="noopener">github <span aria-hidden="true">↗</span></a>
       </nav>
+      <button type="button" class="theme-toggle mono" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"><span class="theme-toggle__dot" aria-hidden="true"></span><span class="theme-toggle__label">DARK</span></button>
     </div>
   </header>
 
@@ -345,6 +357,6 @@
 
   </main>
 
-  <script defer src="js/main.js?v=4"></script>
+  <script defer src="js/main.js?v=7"></script>
 </body>
 </html>

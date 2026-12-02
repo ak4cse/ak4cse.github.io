@@ -214,8 +214,7 @@
       status: "LIVE / DEPLOYED",
       open: false,
       links: [
-        { label: "LIVE SITE ↗", url: "https://www.snackingindia.com/" },
-        { label: "GITHUB ↗", url: "https://github.com/ak4cse" }
+        { label: "LIVE SITE ↗", url: "https://www.snackingindia.com/" }
       ],
       build: "A real-world website designed, built, and deployed for a food brand — from visual assets and responsive layout to domain configuration.",
       problem: "Shipping something beyond a classroom demo: a fast, responsive site living behind a real domain people can actually visit.",
@@ -581,7 +580,72 @@
     });
   }
 
+  /* ---------------------------------------------------------------- *
+   *  theme toggle (light default / dark with radial wipe animation)
+   * ---------------------------------------------------------------- */
+  function themeToggle() {
+    var btn = $("#theme-toggle");
+    if (!btn) return;
+    var label = $(".theme-toggle__label", btn);
+    var root = document.documentElement;
+    var metaTheme = $('meta[name="theme-color"]');
+
+    function apply(isDark) {
+      if (isDark) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      if (label) label.textContent = isDark ? "LIGHT" : "DARK";
+      else btn.textContent = isDark ? "LIGHT" : "DARK";
+      if (metaTheme) metaTheme.setAttribute("content", isDark ? "#12120E" : "#171712");
+    }
+
+    apply(root.getAttribute("data-theme") === "dark");
+
+    btn.addEventListener("click", function () {
+      var nextDark = root.getAttribute("data-theme") !== "dark";
+      try {
+        localStorage.setItem("ak4cse-theme", nextDark ? "dark" : "light");
+      } catch (e) {}
+
+      if (reduced || !document.startViewTransition) {
+        root.classList.add("theme-anim");
+        apply(nextDark);
+        setTimeout(function () { root.classList.remove("theme-anim"); }, 400);
+        return;
+      }
+
+      var r = btn.getBoundingClientRect();
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      var endRadius = Math.hypot(
+        Math.max(cx, window.innerWidth - cx),
+        Math.max(cy, window.innerHeight - cy)
+      );
+
+      var transition = document.startViewTransition(function () {
+        apply(nextDark);
+      });
+
+      transition.ready.then(function () {
+        root.animate(
+          {
+            clipPath: [
+              "circle(0px at " + cx + "px " + cy + "px)",
+              "circle(" + endRadius + "px at " + cx + "px " + cy + "px)"
+            ]
+          },
+          {
+            duration: 480,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+      });
+    });
+  }
+
   /* ---------------------------------------------------------------- */
+  themeToggle();
   heroName();
   crosshair();
   progress();
