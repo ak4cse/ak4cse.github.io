@@ -173,6 +173,8 @@
     {
       id: "B-001",
       name: "SYNCWAVE",
+      tier: "flagship",
+      badge: "FLAGSHIP",
       tag: "WINDOWS MULTI-DEVICE AUDIO SYNC",
       status: "V1.1 PUBLISHED",
       open: true,
@@ -199,25 +201,31 @@
     {
       id: "B-002",
       name: "POCKETPILOT",
-      tag: "PERSONAL EXPENSE TRACKER",
-      status: "V0.5 PROTOTYPE",
+      tier: "flagship",
+      badge: "PUBLIC APK",
+      tag: "LOCAL-FIRST STUDENT EXPENSE APP (ANDROID)",
+      status: "INITIAL PUBLIC RELEASE · EARLY / BUGGY",
       open: false,
-      note: "// actively used for personal monthly expense logging. product thinking & problem identification are mine; UX and planned features are still evolving.",
-      build: "A personal expense-tracking application built around my own product idea to make everyday spending easier to record and understand.",
-      problem: "Turning a real personal habit into usable software rather than an abandoned experiment. Several planned features are still unbuilt and the interface is not yet polished.",
+      links: [
+        { label: "RELEASES & APK ↗", url: "https://github.com/ak4cse/PocketPilot-Releases" }
+      ],
+      build: "A calm, 100% offline Android pocket-money app for students featuring 'Today's Pocket' daily guidance, a custom in-app numpad, and a 3:00 AM financial day boundary. Public APKs are shipped via a dedicated releases repo while the source repo stays private.",
+      problem: "Turning a personal daily expense habit into a real public release. It is an initial version with plenty of known bugs and rough edges being actively fixed.",
       learned: [
         "Product Thinking",
-        "Problem Identification",
-        "Expense Logging",
-        "UX Critique",
-        "Iterative Building",
-        "AI-Assisted Workflow"
+        "Android APK Packaging",
+        "Local-First Storage",
+        "Custom Numpad UX",
+        "Release Management (2 Repos)",
+        "Iterative Bug Fixing"
       ],
-      stack: ["Personal Product", "App Dev", "UX Iteration"]
+      stack: ["Android (API 26+)", "Offline Storage", "GitHub Releases"]
     },
     {
       id: "B-003",
       name: "SNACKING INDIA",
+      tier: "flagship",
+      badge: "SHIPPED",
       tag: "REAL-WORLD FOOD BRAND WEBSITE",
       status: "LIVE / DEPLOYED",
       open: false,
@@ -241,6 +249,7 @@
     {
       id: "B-004",
       name: "FALCON",
+      tier: "secondary",
       tag: "FACIAL ATTENDANCE HARDWARE COUNTER",
       status: "COMPLETED · TEAM OF 5",
       open: false,
@@ -260,10 +269,12 @@
     {
       id: "B-005",
       name: "DIGITVISION-AI",
+      tier: "secondary",
       tag: "HANDWRITTEN DIGIT RECOGNITION",
       status: "ACADEMIC MINI-PROJECT",
       open: false,
       links: [
+        { label: "LIVE DEMO ↗", url: "https://digitvision.ak4cse.me/" },
         { label: "GITHUB REPO ↗", url: "https://github.com/ak4cse/DigitVision-AI" }
       ],
       build: "An academic machine learning experiment recognizing handwritten numerical digits from images using the MNIST dataset.",
@@ -295,10 +306,13 @@
         linksHtml = '<div class="build__links"><span class="build__note mono">' + esc(b.note) + "</span></div>";
       }
 
+      var tierCls = b.tier === "flagship" ? " build--flagship" : " build--secondary";
+      var badgeHtml = b.badge ? '<span class="build__badge mono">' + esc(b.badge) + "</span>" : "";
+
       html +=
-        '<details class="build"' + (b.open ? " open" : "") + ">" +
+        '<details class="build' + tierCls + '"' + (b.open ? " open" : "") + ">" +
         "<summary>" +
-        '<span class="build__meta"><span class="build__id">' + esc(b.id) + "</span>" +
+        '<span class="build__meta"><span class="build__id">' + esc(b.id) + badgeHtml + "</span>" +
         '<span class="build__status">STATUS: <span class="build__status-val">' + esc(b.status) + "</span></span></span>" +
         '<span class="build__head">' +
         '<span class="build__name">' + esc(b.name) + "</span>" +

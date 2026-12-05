@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <script>
     (function(){
       var d = document.documentElement;
@@ -67,6 +67,10 @@
           <p class="sec-label hero__kicker"><span class="sec-num">01</span> / ENTRY</p>
           <h1 class="hero__name" id="hero-title" aria-label="ak4cse — Ankush, computer science student">Ankush</h1>
           <p class="hero__roles">B.TECH CSE <span class="sep">/</span> BUILD <span class="sep">/</span> BREAK <span class="sep">/</span> UNDERSTAND</p>
+          <div class="hero__cta">
+            <a class="btn btn--accent" href="#build-log">VIEW WORK <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="https://drive.google.com/file/d/12sTRaLeY-qvZzM3XnOgrH6EOoIV6Oyro/preview" target="_blank" rel="noopener">RESUME <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <dl class="hero__status block">
           <div class="st"><dt>HANDLE</dt><dd>AK4CSE</dd></div>
@@ -98,10 +102,27 @@
       </div>
     </div>
 
-    <!-- 02 ─ WHO AM I -->
+    <!-- 02 ─ BUILD LOG (moved up for immediate proof of work) -->
+    <section class="section buildlog" id="build-log" aria-labelledby="build-title">
+      <div class="wrap">
+        <p class="sec-label rv"><span class="sec-num">02</span> / BUILD LOG</p>
+        <h2 class="sec-title rv" id="build-title">THINGS I ACTUALLY BUILT<span class="accent-dot">.</span></h2>
+        <p class="sec-lede mono rv">// shipped software, early prototypes, team hardware, and academic experiments &mdash; clearly distinguished, never oversold.</p>
+        <div class="builds rv" id="build-list" aria-label="Build log entries">
+          <noscript>
+            <div class="build build--empty">
+              <div class="build__head"><h3>SYNCWAVE V1.1 &amp; MORE</h3><p class="build__tag mono">WINDOWS AUDIO SYNC · C++20</p></div>
+              <p class="mono">source: <a href="https://github.com/ak4cse/SyncWave">github.com/ak4cse/SyncWave</a> · live: <a href="https://www.snackingindia.com/">snackingindia.com</a> · enable javascript for full build cards.</p>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 ─ WHO AM I -->
     <section class="section who" id="who" aria-labelledby="who-title">
       <div class="wrap">
-        <p class="sec-label rv"><span class="sec-num">02</span> / WHO AM I</p>
+        <p class="sec-label rv"><span class="sec-num">03</span> / WHO AM I</p>
         <h2 class="sec-title rv" id="who-title">
           <span class="bigline">EARLY STAGE.</span>
           <span class="bigline">STILL HONEST.</span>
@@ -130,10 +151,10 @@
       </div>
     </section>
 
-    <!-- 03 ─ ENGINEERING ROADMAP -->
+    <!-- 04 ─ ENGINEERING ROADMAP -->
     <section class="section traj" id="trajectory" aria-labelledby="traj-title">
       <div class="wrap">
-        <p class="sec-label rv"><span class="sec-num">03</span> / ENGINEERING ROADMAP</p>
+        <p class="sec-label rv"><span class="sec-num">04</span> / ENGINEERING ROADMAP</p>
         <h2 class="sec-title rv" id="traj-title">THE TRAJECTORY<span class="accent-dot">.</span></h2>
         <p class="sec-lede rv">A living map of where the digging is pointing &mdash; from programming fundamentals to low-level systems. Not claims of mastery, just direction.</p>
 
@@ -164,23 +185,6 @@
             </ul>
             <p class="mono traj__note">// depth over superficial familiarity. finished builds over endless ideas.</p>
           </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 ─ BUILD LOG -->
-    <section class="section buildlog" id="build-log" aria-labelledby="build-title">
-      <div class="wrap">
-        <p class="sec-label rv"><span class="sec-num">04</span> / BUILD LOG</p>
-        <h2 class="sec-title rv" id="build-title">THINGS I ACTUALLY BUILT<span class="accent-dot">.</span></h2>
-        <p class="sec-lede mono rv">// shipped software, early prototypes, team hardware, and academic experiments &mdash; clearly distinguished, never oversold.</p>
-        <div class="builds rv" id="build-list" aria-label="Build log entries">
-          <noscript>
-            <div class="build build--empty">
-              <div class="build__head"><h3>SYNCWAVE V1.1 &amp; MORE</h3><p class="build__tag mono">WINDOWS AUDIO SYNC · C++20</p></div>
-              <p class="mono">source: <a href="https://github.com/ak4cse/SyncWave">github.com/ak4cse/SyncWave</a> · live: <a href="https://www.snackingindia.com/">snackingindia.com</a> · enable javascript for full build cards.</p>
-            </div>
-          </noscript>
         </div>
       </div>
     </section>
@@ -295,44 +299,25 @@
       </div>
     </section>
 
-    <!-- 09 ─ CURRENT STATE -->
-    <section class="section state" id="state" aria-labelledby="state-title">
-      <div class="wrap">
-        <p class="sec-label rv"><span class="sec-num">09</span> / CURRENT STATE</p>
-        <h2 class="sec-title rv" id="state-title">
-          <span class="bigline">NOT AN EXPERT.</span>
-          <span class="bigline">STILL BUILDING.</span>
-          <span class="bigline">ALWAYS DIGGING<span class="accent-dot">.</span></span>
-        </h2>
-
-        <div class="state__grid">
-          <div class="state__copy rv">
-            <p>There is a lot I still want to build and understand from first principles &mdash; a Unix shell, a memory allocator, a simple HTTP server, compilers, linkers, and kernel internals.</p>
-            <p>Long-term, I&rsquo;m aiming for deep systems engineering experience, meaningful open-source contributions (including GSoC), and the ability to design complex software from the ground up.</p>
-          </div>
-          <aside class="state__unknowns rv" aria-label="upcoming engineering milestones">
-            <p class="mono side-label">NEXT MILESTONES</p>
-            <div class="state__qs" aria-hidden="true">
-              <span>UNIX SHELL</span>
-              <span>MEMORY ALLOCATOR</span>
-              <span>HTTP SERVER</span>
-              <span>COMPILERS &amp; LINKERS</span>
-              <span>LINUX INTERNALS</span>
-              <span>OPEN SOURCE</span>
-              <span class="state__qs-dots">. . . (in progress)</span>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 ─ ENDING -->
+    <!-- 09 ─ ENDING (merged Current State + Ending for tighter pacing) -->
     <section class="section ending" id="ending" aria-labelledby="end-title">
       <div class="wrap ending__wrap">
-        <p class="sec-label rv"><span class="sec-num">10</span> / ENDING</p>
+        <p class="sec-label rv"><span class="sec-num">09</span> / NEXT &amp; ENDING</p>
         <h2 class="ending__line rv" id="end-title">STILL DIGGING<span class="accent-dot">.</span></h2>
         <p class="mono ending__handle rv">AK4CSE · B.TECH CSE · CHANDIGARH UNIVERSITY</p>
-        <p class="ending__copy rv">The plan was never to collect technologies.<br>It&rsquo;s to build the ability to understand any of them.</p>
+        <p class="ending__copy rv">Building from first principles &mdash; aiming for deep systems engineering, open source (GSoC), and designing complex software from the ground up.</p>
+
+        <aside class="state__unknowns state__unknowns--inline rv" aria-label="upcoming engineering milestones">
+          <p class="mono side-label">NEXT MILESTONES</p>
+          <div class="state__qs" aria-hidden="true">
+            <span>UNIX SHELL</span>
+            <span>MEMORY ALLOCATOR</span>
+            <span>HTTP SERVER</span>
+            <span>COMPILERS &amp; LINKERS</span>
+            <span>LINUX INTERNALS</span>
+            <span>OPEN SOURCE</span>
+          </div>
+        </aside>
 
         <div class="ending__links rv">
           <a class="btn btn--accent" href="https://github.com/ak4cse" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
@@ -357,6 +342,6 @@
 
   </main>
 
-  <script defer src="js/main.js?v=10"></script>
+  <script defer src="js/main.js?v=11"></script>
 </body>
 </html>
