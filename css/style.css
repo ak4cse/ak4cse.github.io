@@ -656,15 +656,6 @@ html.js .rv.in{
   background:var(--paper);
   color:var(--ink);
 }
-.node__now{
-  margin-inline-start:auto;
-  font-size:.68rem;
-  font-weight:600;
-  letter-spacing:.14em;
-  padding:.18em .5em;
-  border:1.5px solid currentColor;
-  flex-shrink:0;
-}
 .down{
   text-align:center;
   color:var(--accent);
