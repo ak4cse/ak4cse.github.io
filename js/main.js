@@ -126,6 +126,14 @@
         ticking = false;
       });
     }, { passive: true });
+    window.addEventListener("resize", set);
+    var buildList = $("#build-list");
+    if (buildList) {
+      buildList.addEventListener("toggle", function () {
+        set();
+        setTimeout(set, 430);
+      }, true);
+    }
     set();
   }
 
@@ -389,10 +397,19 @@
 
     var gated = finePointer && !reduced;
 
+    function restorePinned() {
+      var pinnedBtn = els.filter(function (x) {
+        return x.getAttribute("aria-pressed") === "true";
+      })[0];
+      if (pinnedBtn) show(pinnedBtn._hole);
+      else show(null);
+    }
+
     els.forEach(function (b) {
       b.addEventListener("focus", function () {
         show(b._hole);
       });
+      b.addEventListener("blur", restorePinned);
       b.addEventListener("click", function () {
         var isOpen = b.getAttribute("aria-pressed") === "true";
         if (isOpen) {
@@ -406,13 +423,7 @@
         b.addEventListener("mouseenter", function () {
           show(b._hole);
         });
-        b.addEventListener("mouseleave", function () {
-          var pinnedBtn = els.filter(function (x) {
-            return x.getAttribute("aria-pressed") === "true";
-          })[0];
-          if (pinnedBtn) show(pinnedBtn._hole);
-          else show(null);
-        });
+        b.addEventListener("mouseleave", restorePinned);
       }
     });
 
@@ -577,6 +588,18 @@
       tab.addEventListener("click", function () {
         select(i);
       });
+      tab.addEventListener("keydown", function (e) {
+        var next = -1;
+        if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next !== -1) {
+          e.preventDefault();
+          select(next);
+          tabs[next].focus();
+        }
+      });
     });
   }
 
@@ -601,6 +624,36 @@
 
     apply(root.getAttribute("data-theme") === "dark");
 
+    var activeTransition = null;
+    var activeShockwave = null;
+
+    function spawnShockwave(cx, cy, endRadius, duration, easing) {
+      if (activeShockwave && activeShockwave.parentNode) {
+        activeShockwave.parentNode.removeChild(activeShockwave);
+      }
+      var ring = document.createElement("div");
+      ring.className = "theme-shockwave";
+      ring.setAttribute("aria-hidden", "true");
+      ring.style.left = cx + "px";
+      ring.style.top = cy + "px";
+      document.body.appendChild(ring);
+      activeShockwave = ring;
+
+      var scaleTarget = (endRadius * 2) / 20;
+      var anim = ring.animate(
+        [
+          { transform: "scale(0.1)", opacity: 1 },
+          { transform: "scale(" + scaleTarget + ")", opacity: 0.9, offset: 0.78 },
+          { transform: "scale(" + (scaleTarget * 1.05) + ")", opacity: 0 }
+        ],
+        { duration: duration, easing: easing, fill: "forwards" }
+      );
+      anim.onfinish = function () {
+        if (ring.parentNode) ring.parentNode.removeChild(ring);
+        if (activeShockwave === ring) activeShockwave = null;
+      };
+    }
+
     btn.addEventListener("click", function () {
       var nextDark = root.getAttribute("data-theme") !== "dark";
       try {
@@ -610,8 +663,12 @@
       if (reduced || !document.startViewTransition) {
         root.classList.add("theme-anim");
         apply(nextDark);
-        setTimeout(function () { root.classList.remove("theme-anim"); }, 400);
+        setTimeout(function () { root.classList.remove("theme-anim"); }, 480);
         return;
+      }
+
+      if (activeTransition && activeTransition.skipTransition) {
+        activeTransition.skipTransition();
       }
 
       var r = btn.getBoundingClientRect();
@@ -621,12 +678,16 @@
         Math.max(cx, window.innerWidth - cx),
         Math.max(cy, window.innerHeight - cy)
       );
+      var dur = 720;
+      var ease = "cubic-bezier(0.76, 0, 0.24, 1)";
 
       var transition = document.startViewTransition(function () {
         apply(nextDark);
       });
+      activeTransition = transition;
 
       transition.ready.then(function () {
+        spawnShockwave(cx, cy, endRadius, dur, ease);
         root.animate(
           {
             clipPath: [
@@ -634,13 +695,20 @@
               "circle(" + endRadius + "px at " + cx + "px " + cy + "px)"
             ]
           },
-          {
-            duration: 480,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            pseudoElement: "::view-transition-new(root)"
-          }
+          { duration: dur, easing: ease, pseudoElement: "::view-transition-new(root)" }
         );
-      });
+        root.animate(
+          {
+            transform: ["scale(1)", "scale(0.97)"],
+            filter: ["brightness(1)", "brightness(0.72)"]
+          },
+          { duration: dur, easing: ease, pseudoElement: "::view-transition-old(root)" }
+        );
+      }).catch(function () {});
+
+      transition.finished.then(function () {
+        if (activeTransition === transition) activeTransition = null;
+      }).catch(function () {});
     });
   }
 
