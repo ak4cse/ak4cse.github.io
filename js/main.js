@@ -726,6 +726,221 @@
     });
   }
 
+  /* ---------------------------------------------------------------- *
+   *  live codeforces.log (client-side API + 15m cache + fallback)
+   * ---------------------------------------------------------------- */
+  function renderCodeforces() {
+    var metricsEl = $("#cf-metrics");
+    var bodyEl = $("#cf-body");
+    var statusEl = $("#cf-status");
+    if (!metricsEl || !bodyEl || !window.fetch) return;
+
+    var HANDLE = "ankush404";
+    var CACHE_KEY = "ak4cse-cf-v1";
+    var TTL_MS = 15 * 60 * 1000;
+
+    function dayKey(sec) {
+      var d = new Date(sec * 1000);
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+
+    function ago(sec) {
+      var diff = Math.max(0, Math.floor(Date.now() / 1000) - sec);
+      if (diff < 60) return diff + "s ago";
+      if (diff < 3600) return Math.floor(diff / 60) + "m ago";
+      if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
+      return Math.floor(diff / 86400) + "d ago";
+    }
+
+    function problemUrl(p) {
+      if (!p || !p.contestId || !p.index) return "https://codeforces.com/profile/" + HANDLE;
+      if (p.contestId >= 100000) {
+        return "https://codeforces.com/gym/" + p.contestId + "/problem/" + encodeURIComponent(p.index);
+      }
+      return "https://codeforces.com/problemset/problem/" + p.contestId + "/" + encodeURIComponent(p.index);
+    }
+
+    function computeStats(user, subs) {
+      var now = new Date();
+      var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 1000;
+      var start7d = startToday - 6 * 86400;
+      var start30d = startToday - 29 * 86400;
+
+      var seen = {};
+      var solvedDays = {};
+      var tagCounts = {};
+      var recents = [];
+      var todayCount = 0;
+      var weekCount = 0;
+      var monthCount = 0;
+
+      subs.forEach(function (s) {
+        if (s.verdict !== "OK" || !s.problem) return;
+        var pid = (s.problem.contestId || "") + "-" + (s.problem.index || "");
+        if (seen[pid]) return;
+        seen[pid] = true;
+
+        var ts = s.creationTimeSeconds || 0;
+        solvedDays[dayKey(ts)] = true;
+        if (ts >= startToday) todayCount++;
+        if (ts >= start7d) weekCount++;
+        if (ts >= start30d) monthCount++;
+
+        if (recents.length < 5) {
+          recents.push({
+            id: (s.problem.contestId || "") + (s.problem.index || ""),
+            name: s.problem.name || "Untitled",
+            rating: s.problem.rating || null,
+            url: problemUrl(s.problem),
+            ts: ts
+          });
+        }
+
+        if (Array.isArray(s.problem.tags)) {
+          s.problem.tags.forEach(function (t) {
+            tagCounts[t] = (tagCounts[t] || 0) + 1;
+          });
+        }
+      });
+
+      /* daily streak ending today or yesterday */
+      var streak = 0;
+      var cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (!solvedDays[dayKey(cursor.getTime() / 1000)]) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (solvedDays[dayKey(cursor.getTime() / 1000)]) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      var topTags = Object.keys(tagCounts)
+        .sort(function (a, b) { return tagCounts[b] - tagCounts[a]; })
+        .slice(0, 4);
+
+      return {
+        rating: user && typeof user.rating === "number" ? user.rating : null,
+        rank: user && user.rank ? user.rank : "",
+        today: todayCount,
+        week: weekCount,
+        month: monthCount,
+        streak: streak,
+        recents: recents,
+        topTags: topTags
+      };
+    }
+
+    function paint(data, badgeText) {
+      if (statusEl) statusEl.textContent = badgeText;
+
+      var ratingHtml = data.rating !== null
+        ? esc(data.rating) + (data.rank ? '<span class="cf-rank">' + esc(data.rank) + "</span>" : "")
+        : "UNRATED";
+
+      var streakNum = Number(data.streak) || 0;
+      var heatHtml = "";
+      if (streakNum > 0) {
+        var lit = streakNum >= 14 ? 5 : streakNum >= 7 ? 4 : streakNum >= 3 ? 3 : streakNum >= 2 ? 2 : 1;
+        var tier = streakNum >= 14 ? 4 : streakNum >= 7 ? 3 : streakNum >= 3 ? 2 : 1;
+        var cells = "";
+        for (var c = 1; c <= 5; c++) {
+          cells += '<span class="cf-heat__cell' + (c <= lit ? " on" : "") + '"></span>';
+        }
+        heatHtml = '<span class="cf-heat cf-heat--' + tier + '" aria-hidden="true">' + cells + "</span>";
+      }
+
+      metricsEl.innerHTML =
+        '<div class="cf-m"><dt>RATING</dt><dd>' + ratingHtml + "</dd></div>" +
+        '<div class="cf-m"><dt>TODAY</dt><dd>' + esc(data.today) + "</dd></div>" +
+        '<div class="cf-m"><dt>7 DAYS</dt><dd>' + esc(data.week) + "</dd></div>" +
+        '<div class="cf-m"><dt>30 DAYS</dt><dd>' + esc(data.month) + "</dd></div>" +
+        '<div class="cf-m"><dt>STREAK</dt><dd><span class="cf-streak">' + esc(streakNum) + "d" + heatHtml + "</span></dd></div>";
+
+      if (!data.recents || !data.recents.length) {
+        bodyEl.innerHTML = '<p class="cf-log__msg">// no accepted submissions found yet.</p>';
+        return;
+      }
+
+      var listHtml = '<p class="cf-log__sub">RECENT ACCEPTED SUBMISSIONS</p><ul class="cf-ac-list">';
+      data.recents.forEach(function (item) {
+        listHtml +=
+          "<li>" +
+          '<span class="cf-ac-id">' + esc(item.id) + "</span>" +
+          '<a class="cf-ac-name" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.name) + " ↗</a>" +
+          (item.rating ? '<span class="cf-ac-rate">[' + esc(item.rating) + "]</span>" : "") +
+          '<span class="cf-ac-ago">' + esc(ago(item.ts)) + "</span>" +
+          "</li>";
+      });
+      listHtml += "</ul>";
+
+      if (data.topTags && data.topTags.length) {
+        listHtml += '<div class="cf-tags"><span>TOP TAGS:</span>' +
+          data.topTags.map(function (t) { return '<span class="cf-tag">' + esc(t) + "</span>"; }).join("") +
+          "</div>";
+      }
+
+      bodyEl.innerHTML = listHtml;
+    }
+
+    function paintFallback() {
+      if (statusEl) statusEl.textContent = "OFFLINE";
+      metricsEl.innerHTML =
+        '<div class="cf-m"><dt>RATING</dt><dd>~850<span class="cf-rank">last reported</span></dd></div>' +
+        '<div class="cf-m"><dt>TODAY</dt><dd>—</dd></div>' +
+        '<div class="cf-m"><dt>7 DAYS</dt><dd>—</dd></div>' +
+        '<div class="cf-m"><dt>30 DAYS</dt><dd>—</dd></div>' +
+        '<div class="cf-m"><dt>STREAK</dt><dd>—</dd></div>';
+      bodyEl.innerHTML =
+        '<p class="cf-log__msg">// codeforces.com/api is temporarily unreachable (contest load or rate limit). view live stats on <a class="cf-ac-name" href="https://codeforces.com/profile/' + HANDLE + '" target="_blank" rel="noopener">codeforces.com/profile/' + HANDLE + " ↗</a>.</p>";
+    }
+
+    var cached = null;
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (raw) cached = JSON.parse(raw);
+    } catch (e) {}
+
+    if (cached && cached.data && (Date.now() - cached.ts) < TTL_MS) {
+      paint(cached.data, "CACHED");
+      return;
+    }
+
+    function fetchJson(url) {
+      return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function (json) {
+        if (!json || json.status !== "OK") throw new Error("API error");
+        return json.result;
+      });
+    }
+
+    function wait(ms) {
+      return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    }
+
+    fetchJson("https://codeforces.com/api/user.info?handles=" + HANDLE)
+      .then(function (users) {
+        var user = users && users[0] ? users[0] : {};
+        return wait(550).then(function () {
+          return fetchJson("https://codeforces.com/api/user.status?handle=" + HANDLE + "&from=1&count=500")
+            .then(function (subs) {
+              return computeStats(user, subs || []);
+            });
+        });
+      })
+      .then(function (stats) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: stats }));
+        } catch (e) {}
+        paint(stats, "LIVE");
+      })
+      .catch(function () {
+        if (cached && cached.data) paint(cached.data, "STALE CACHE");
+        else paintFallback();
+      });
+  }
+
   /* ---------------------------------------------------------------- */
   themeToggle();
   heroName();
@@ -734,6 +949,7 @@
   renderBuilds();
   renderHoles();
   renderSketchTabs();
+  renderCodeforces();
   reveals();
   deeper();
 })();
