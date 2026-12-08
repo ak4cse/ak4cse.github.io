@@ -207,6 +207,7 @@
       status: "V1.3.0 SHIPPED · SIGNED PUBLIC APK",
       open: false,
       links: [
+        { label: "APP PAGE ↗", url: "https://pocketpilot.ak4cse.me/" },
         { label: "RELEASES & APK ↗", url: "https://github.com/ak4cse/PocketPilot-Releases" }
       ],
       build: "A calm, 100% local-first Android pocket-money app built for students on a fixed monthly allowance. Centers on a single daily metric — Today's Pocket (Remaining Weekly Envelope ÷ Remaining Days) — with a custom haptic numpad, home screen widget, 3:00 AM day boundary, Savings Vault, and in-app update checker.",
