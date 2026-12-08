@@ -202,24 +202,26 @@
       id: "B-002",
       name: "POCKETPILOT",
       tier: "flagship",
-      badge: "PUBLIC APK",
-      tag: "LOCAL-FIRST STUDENT EXPENSE APP (ANDROID)",
-      status: "INITIAL PUBLIC RELEASE · EARLY / BUGGY",
+      badge: "V1.3.0 APK",
+      tag: "LOCAL-FIRST ANDROID POCKET-MONEY APP",
+      status: "V1.3.0 SHIPPED · SIGNED PUBLIC APK",
       open: false,
       links: [
         { label: "RELEASES & APK ↗", url: "https://github.com/ak4cse/PocketPilot-Releases" }
       ],
-      build: "A calm, 100% offline Android pocket-money app for students featuring 'Today's Pocket' daily guidance, a custom in-app numpad, and a 3:00 AM financial day boundary. Public APKs are shipped via a dedicated releases repo while the source repo stays private.",
-      problem: "Turning a personal daily expense habit into a real public release. It is an initial version with plenty of known bugs and rough edges being actively fixed.",
+      build: "A calm, 100% local-first Android pocket-money app built for students on a fixed monthly allowance. Centers on a single daily metric — Today's Pocket (Remaining Weekly Envelope ÷ Remaining Days) — with a custom haptic numpad, home screen widget, 3:00 AM day boundary, Savings Vault, and in-app update checker.",
+      problem: "Replacing anxiety-inducing red budget warnings and slow forms with a deterministic, event-sourced Room ledger (integer-paise math, pure-Kotlin :engine module tested with JUnit) iterated through daily Android 15 usage and Shake-to-Feedback. Next up: JSON backup/export and Play Store .aab packaging.",
       learned: [
-        "Product Thinking",
-        "Android APK Packaging",
-        "Local-First Storage",
-        "Custom Numpad UX",
-        "Release Management (2 Repos)",
-        "Iterative Bug Fixing"
+        "Event-Sourced Ledger",
+        "Integer-Paise Math",
+        "Multi-Module (:engine / :app)",
+        "Jetpack Compose & M3",
+        "Room + WorkManager",
+        "Android Home Widget",
+        "Signed APK Distribution",
+        "Shake-to-Feedback"
       ],
-      stack: ["Android (API 26+)", "Offline Storage", "GitHub Releases"]
+      stack: ["Kotlin", "Jetpack Compose", "Material 3", "Room (SQLite)", "WorkManager", "JUnit"]
     },
     {
       id: "B-003",
