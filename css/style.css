@@ -379,6 +379,7 @@ html.theme-anim *::after{
 .hero__status .st{
   display:grid;
   grid-template-columns:auto 1fr;
+  align-items:center;
   gap:1.2rem;
   padding:.6rem .9rem;
   border-bottom:1px solid var(--td);
@@ -403,6 +404,27 @@ html.theme-anim *::after{
 }
 .hero__status dd .blink{
   color:var(--accent);
+}
+.hero__cf{
+  display:inline-flex;
+  align-items:center;
+  gap:.4em;
+  text-decoration:none;
+  color:inherit;
+  white-space:nowrap;
+  border-bottom:1.5px solid transparent;
+  transition:color .15s ease, border-color .15s ease;
+}
+.hero__cf:hover,
+.hero__cf:focus-visible{
+  color:var(--accent);
+  border-bottom-color:var(--accent);
+}
+.hero__cf-dot{
+  width:.46em;
+  height:.46em;
+  background:var(--accent);
+  flex-shrink:0;
 }
 .hero__foot{
   display:flex;

@@ -852,6 +852,12 @@
         heatHtml = '<span class="cf-heat cf-heat--' + tier + '" aria-hidden="true">' + cells + "</span>";
       }
 
+      var heroVal = $("#hero-cf-val");
+      if (heroVal) {
+        var rText = data.rating !== null ? String(data.rating) : "UNRATED";
+        heroVal.textContent = streakNum > 0 ? (streakNum + "d · " + rText) : rText;
+      }
+
       metricsEl.innerHTML =
         '<div class="cf-m"><dt>RATING</dt><dd>' + ratingHtml + "</dd></div>" +
         '<div class="cf-m"><dt>TODAY</dt><dd>' + esc(data.today) + "</dd></div>" +
@@ -887,6 +893,14 @@
 
     function paintFallback() {
       if (statusEl) statusEl.textContent = "OFFLINE";
+      var heroVal = $("#hero-cf-val");
+      if (heroVal) heroVal.textContent = "~850";
+      var heroVal = $("#hero-cf-val");
+      if (heroVal) {
+        var rText = data.rating !== null ? String(data.rating) : "UNRATED";
+        heroVal.textContent = streakNum > 0 ? (streakNum + "d · " + rText) : rText;
+      }
+
       metricsEl.innerHTML =
         '<div class="cf-m"><dt>RATING</dt><dd>~850<span class="cf-rank">last reported</span></dd></div>' +
         '<div class="cf-m"><dt>TODAY</dt><dd>—</dd></div>' +
