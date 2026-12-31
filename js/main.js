@@ -273,22 +273,92 @@
       id: "B-005",
       name: "DIGITVISION-AI",
       tier: "secondary",
-      tag: "HANDWRITTEN DIGIT RECOGNITION",
-      status: "ACADEMIC MINI-PROJECT",
+      tag: "ALPHANUMERIC RECOGNITION & CHEQUE SCANNER",
+      status: "ACADEMIC MINI-PROJECT · UPDATED NOV 2026",
       open: false,
       links: [
         { label: "LIVE DEMO ↗", url: "https://digitvision.ak4cse.me/" },
         { label: "GITHUB REPO ↗", url: "https://github.com/ak4cse/DigitVision-AI" }
       ],
-      build: "An academic machine learning experiment recognizing handwritten numerical digits from images using the MNIST dataset.",
-      problem: "Exploring how an image classification model is trained on a standard dataset and presented through a usable interface.",
+      build: "A deep learning handwritten alphanumeric recognition project featuring a Neural Activation Lab and an Automated Bank Cheque Scanner, evolved from an initial MNIST digit classification experiment.",
+      problem: "Exploring how image classification models work internally, visualizing neural activations, and applying recognition to a practical cheque-scanning workflow.",
       learned: [
         "Image Classification",
-        "MNIST Dataset",
-        "Model Training",
+        "Alphanumeric Recognition",
+        "Neural Activation Lab",
+        "Cheque Scanner Workflow",
         "ML Frontend Presentation"
       ],
       stack: ["Python", "TensorFlow", "MNIST"]
+    },
+    {
+      id: "B-006",
+      name: "OFFERSHIELD",
+      tier: "secondary",
+      badge: "HACKATHON",
+      tag: "JOB SCAM TRIAGE & CYBERCRIME PACKAGER",
+      status: "DEVSPRINT 2027 PROTOTYPE · DEPLOYED",
+      open: false,
+      links: [
+        { label: "LIVE APP ↗", url: "https://ak4cse.me/builds/offershield" },
+        { label: "GITHUB REPO ↗", url: "https://github.com/ak4cse/OfferShield" },
+        { label: "DEMO VIDEO ↗", url: "https://youtu.be/cqEIXMHyyj4" }
+      ],
+      build: "Automated fake job and internship scam triage and India cybercrime evidence packager built by Team UnderDevelopers for DevSprint 2027 (Cybersecurity Track).",
+      problem: "Helping students and freshers quickly evaluate suspicious internship/job offers without storing personal identity data (stateless architecture, 6/6 Pytest checks passing).",
+      learned: [
+        "Problem Framing",
+        "Stateless Privacy Design",
+        "Hackathon Prototyping (AI-Assisted)",
+        "Testing & Deployment"
+      ],
+      stack: ["Python", "FastAPI", "Next.js 15", "Pytest"]
+    },
+    {
+      id: "B-007",
+      name: "WATTLOCK",
+      tier: "secondary",
+      badge: "HACKATHON",
+      tag: "PAY-PER-USE IoT POWER NODE",
+      status: "BALOON HACKATHON 2.0 · ROUND 2",
+      open: false,
+      links: [
+        { label: "LIVE APP ↗", url: "https://wattlock-frontend-woad.vercel.app/" },
+        { label: "WOKWI ESP32 ↗", url: "https://wokwi.com/projects/484204572616182785" },
+        { label: "GITHUB REPO ↗", url: "https://github.com/ak4cse/wattlock" },
+        { label: "DEMO VIDEO ↗", url: "https://youtu.be/t-AeOK6vhJk" }
+      ],
+      build: "A pay-per-use IoT power node prototype combining a user PWA, an owner dashboard, and an ESP32 hardware simulation in Wokwi.",
+      problem: "Exploring how a physical power socket can be metered and controlled as a self-service utility under hackathon constraints.",
+      learned: [
+        "IoT Product Ideation",
+        "Wokwi ESP32 Simulation",
+        "Hackathon Prototyping (AI-Assisted)",
+        "Vercel Deployment"
+      ],
+      stack: ["JavaScript", "PWA", "ESP32 (Wokwi)"]
+    },
+    {
+      id: "B-008",
+      name: "SHORTLIST",
+      tier: "secondary",
+      badge: "HACKATHON",
+      tag: "AI HR & TALENT COPILOT",
+      status: "PROTOTYPE · DEPLOYED",
+      open: false,
+      links: [
+        { label: "LIVE DEMO ↗", url: "https://ak4cse.me/shortlist-ai-hr-copilot/" },
+        { label: "GITHUB REPO ↗", url: "https://github.com/ak4cse/shortlist-ai-hr-copilot" },
+        { label: "DEMO VIDEO ↗", url: "https://youtu.be/RtOQgLtb-dg" }
+      ],
+      build: "An AI HR and Talent Copilot prototype for evidence-backed batch resume screening, live rubric calibration, Candidate X-Ray, and JD inclusivity auditing.",
+      problem: "Exploring how structured rubric calibration and evidence citations can make automated resume screening more transparent.",
+      learned: [
+        "Workflow Design",
+        "Rubric Calibration",
+        "Rapid Prototyping (AI-Assisted)"
+      ],
+      stack: ["React 19", "TypeScript", "Tailwind v4", "Gemini 2.5"]
     }
   ];
 
