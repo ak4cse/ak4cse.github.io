@@ -893,21 +893,33 @@ class CurtainCloth {
         this.mesh.visible = false;
       }
     } else if (this.state === 'raising') {
-      // Exact reverse playback of the recorded Light -> Dark fall frames
+      // Smooth symmetric full-width 3D curtain rise (mirroring the fall without edge gaps)
       const totalFrames = this.fallFrames.length;
       if (totalFrames === 0) {
         this.snapUp();
         return;
       }
-      this.raiseProgress = Math.min(1, this.raiseProgress + clampedDt / Math.max(0.85, totalFrames / 60));
-      const floatIdx = (1 - this.raiseProgress) * (totalFrames - 1);
+      this.raiseProgress = Math.min(1, this.raiseProgress + clampedDt / 1.05);
+      const eased =
+        this.raiseProgress < 0.5
+          ? 4 * this.raiseProgress * this.raiseProgress * this.raiseProgress
+          : 1 - Math.pow(-2 * this.raiseProgress + 2, 3) / 2;
+      const floatIdx = (1 - eased) * (totalFrames - 1);
       const i0 = Math.floor(floatIdx);
       const i1 = Math.min(totalFrames - 1, i0 + 1);
       const alpha = floatIdx - i0;
       const f0 = this.fallFrames[i0];
       const f1 = this.fallFrames[i1];
-      for (let i = 0; i < this.pos.length; i++) {
-        this.pos[i] = f0[i] + (f1[i] - f0[i]) * alpha;
+      // Keep both left and right edges full-width while preserving 3D folds
+      const xRestore = 0.5 + 0.5 * Math.min(1, eased * 1.4);
+      for (let i = 0; i < this.count; i++) {
+        const i3 = i * 3;
+        const rx = f0[i3] + (f1[i3] - f0[i3]) * alpha;
+        const ry = f0[i3 + 1] + (f1[i3 + 1] - f0[i3 + 1]) * alpha;
+        const rz = f0[i3 + 2] + (f1[i3 + 2] - f0[i3 + 2]) * alpha;
+        this.pos[i3] = rx + (this.rest[i3] - rx) * xRestore;
+        this.pos[i3 + 1] = ry;
+        this.pos[i3 + 2] = rz * (1 - eased * 0.25);
       }
       if (this.raiseProgress >= 1) {
         this.snapUp();
@@ -1263,6 +1275,13 @@ function initFairyTheme() {
     setLightLevel(0);
   }
 
+  // Warm up WebGL shaders & textures on load so the very 1st toggle has zero stutter
+  rope.setAnchor(getToggleAnchorWorld());
+  curtainRenderer.compile(curtainScene, camera);
+  stageRenderer.compile(stageScene, camera);
+  curtainRenderer.render(curtainScene, camera);
+  stageRenderer.render(stageScene, camera);
+
   function startLoop() {
     if (running) return;
     running = true;
@@ -1432,7 +1451,11 @@ function initFairyTheme() {
           fairy.group.position.copy(tmpVec);
           fairy.group.rotation.y = THREE.MathUtils.lerp(-0.2, 0, t);
           if (t >= 1) {
-            root.classList.add('fairy-curtain-rising');
+            // Restore dark-ink light-mode text right as the cream curtain rises behind it
+            if (window.__AK4CSE_APPLY_THEME__) window.__AK4CSE_APPLY_THEME__(false);
+            try { localStorage.setItem('ak4cse-theme', 'light'); } catch (e) {}
+            root.classList.remove('fairy-lighting');
+            root.classList.add('fairy-curtain-rising', 'fairy-curtain-down');
             curtain.startRaise();
             soundFX.playCurtainWhoosh();
             fairy.setPose('lift');
@@ -1446,9 +1469,7 @@ function initFairyTheme() {
           fairy.group.position.set(topCenter.x, topCenter.y + 0.14, topCenter.z + 0.32);
           if (curtain.isDoneRaising() || phaseTime > 1.55) {
             curtain.snapUp();
-            root.classList.remove('fairy-dark-bg', 'fairy-lighting', 'fairy-curtain-rising');
-            if (window.__AK4CSE_APPLY_THEME__) window.__AK4CSE_APPLY_THEME__(false);
-            try { localStorage.setItem('ak4cse-theme', 'light'); } catch (e) {}
+            root.classList.remove('fairy-dark-bg', 'fairy-lighting', 'fairy-curtain-rising', 'fairy-curtain-down');
             setLightLevel(0);
             fairy.spawnBurst(fairy.group.position, 22);
             const start = fairy.group.position.clone();
@@ -1511,6 +1532,7 @@ function initFairyTheme() {
       const vs = getViewSizeAtZ0();
       const start = new THREE.Vector3(-vs.width * 0.58, vs.height * 0.42, 0.55);
       fairy.group.position.copy(start);
+      fairy.prevPos.copy(start);
       fairy.group.visible = true;
       fairy.light.intensity = 2.4;
       fairy.setPose('fly');
@@ -1530,6 +1552,7 @@ function initFairyTheme() {
       const vs = getViewSizeAtZ0();
       const start = new THREE.Vector3(vs.width * 0.55, vs.height * 0.35, 0.55);
       fairy.group.position.copy(start);
+      fairy.prevPos.copy(start);
       fairy.group.visible = true;
       fairy.light.intensity = 2.4;
       fairy.setPose('fly');

@@ -743,7 +743,7 @@
     }
 
     btn.addEventListener("click", function () {
-      if (window.__AK4CSE_FAIRY_THEME__) return;
+      if (window.__AK4CSE_FAIRY_THEME__ || document.querySelector('script[src*="fairy-theme.js"]')) return;
       var nextDark = root.getAttribute("data-theme") !== "dark";
       try {
         localStorage.setItem("ak4cse-theme", nextDark ? "dark" : "light");
