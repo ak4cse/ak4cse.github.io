@@ -710,6 +710,7 @@
     }
 
     apply(root.getAttribute("data-theme") === "dark");
+    window.__AK4CSE_APPLY_THEME__ = apply;
 
     var activeTransition = null;
     var activeShockwave = null;
@@ -742,6 +743,7 @@
     }
 
     btn.addEventListener("click", function () {
+      if (window.__AK4CSE_FAIRY_THEME__) return;
       var nextDark = root.getAttribute("data-theme") !== "dark";
       try {
         localStorage.setItem("ak4cse-theme", nextDark ? "dark" : "light");

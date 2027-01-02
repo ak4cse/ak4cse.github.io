@@ -1891,3 +1891,85 @@ html[data-theme="dark"] .coord{
   background:var(--paper-2);
   border-color:var(--ink);
 }
+
+/* ---------------------------------------------------------------- *
+ *  Fairy + 3D Curtain + Physical Light Flicker Experiment
+ * ---------------------------------------------------------------- */
+.fairy-light-bloom{
+  position:fixed;
+  inset:-15%;
+  z-index:1;
+  pointer-events:none;
+  opacity:0;
+  background:
+    radial-gradient(ellipse 68% 58% at 84% 10%, rgba(255,232,190,.16) 0%, rgba(255,94,26,.06) 38%, rgba(0,0,0,0) 72%),
+    radial-gradient(ellipse 72% 62% at 50% 42%, rgba(255,245,220,.08) 0%, rgba(0,0,0,0) 70%);
+  mix-blend-mode:screen;
+}
+html[data-theme="dark"] .fairy-light-bloom{
+  opacity:var(--fairy-room-light, 1);
+}
+#fairy-curtain-canvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:2;
+  pointer-events:none;
+}
+#fairy-stage-canvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:95;
+  pointer-events:none;
+}
+main, .ticker{
+  position:relative;
+  z-index:5;
+}
+html.fairy-dark-bg:not([data-theme="dark"]) .site-header{
+  background:transparent;
+}
+html.fairy-dark-bg body{
+  background:#12120E;
+}
+html.fairy-curtain-down{
+  --paper:#12120E;
+  --paper-2:#12120E;
+  --ink:#191914;
+  --muted:#191914;
+  --accent:#1c1612;
+  --td:rgba(255,255,255,.02);
+  --border-soft:rgba(255,255,255,.03);
+  --shadow:none;
+}
+html.fairy-curtain-down .block,
+html.fairy-curtain-down .btn,
+html.fairy-curtain-down .hero__status,
+html.fairy-curtain-down .build,
+html.fairy-curtain-down .hole,
+html.fairy-curtain-down .node,
+html.fairy-curtain-down .coord{
+  background:transparent !important;
+  box-shadow:none !important;
+  border-color:rgba(255,255,255,.03) !important;
+}
+html.fairy-curtain-down .btn--accent,
+html.fairy-curtain-down .sec-num{
+  background:#1a1512 !important;
+  color:#12120E !important;
+  border-color:transparent !important;
+}
+html.fairy-curtain-down .theme-toggle{
+  background:#1a1a15 !important;
+  color:#78746a !important;
+  border-color:rgba(255,255,255,.12) !important;
+}
+html.fairy-lighting main,
+html.fairy-lighting .ticker,
+html.fairy-lighting .site-header .brand,
+html.fairy-lighting .site-header .nav{
+  filter:brightness(calc(0.04 + var(--fairy-room-light, 1) * 0.96));
+}
